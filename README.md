@@ -1,7 +1,7 @@
 # leakaudit
 
 [![ci](https://github.com/TilakSharma07/leakaudit/actions/workflows/ci.yml/badge.svg)](https://github.com/TilakSharma07/leakaudit/actions/workflows/ci.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24609918.svg)](https://doi.org/10.5281/zenodo.24609918)
+[![DOI](https://zenodo.org/badge/github/1474947235.svg)](https://doi.org/10.5281/zenodo.24609917)
 
 Find data leakage and reproducibility defects in machine-learning code, scripts and
 Jupyter notebooks — before a reviewer, a collaborator or a regulator finds them.

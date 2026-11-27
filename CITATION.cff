@@ -3,7 +3,7 @@ message: "If you use leakaudit, please cite it as below."
 title: "leakaudit: static detection of data leakage and reproducibility defects in machine-learning code"
 version: "0.2.0"
 date-released: "2026-11-28"
-doi: "10.5281/zenodo.24609918"
+doi: "10.5281/zenodo.24609917"
 license: MIT
 repository-code: "https://github.com/TilakSharma07/leakaudit"
 authors:
