@@ -58,6 +58,14 @@ def test_notebook_cells_do_not_emit_parse_noise():
     assert "LK000" not in rules_for("out_of_order.ipynb")
 
 
+def test_severity_grades_follow_the_measured_inflation():
+    """LK002 (+0.093 AUC) outranks LK001 (+0.004, n.s.) - see README."""
+    by_rule = {f.rule: f.severity for f in scan(FIX / "leaky_pipeline.py")}
+    assert by_rule["LK002"] == "high"
+    assert by_rule["LK001"] == "medium"
+    assert by_rule["LK004"] == "high"
+
+
 def test_unparseable_file_does_not_crash(tmp_path):
     bad = tmp_path / "broken.py"
     bad.write_text("def f(:\n")

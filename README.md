@@ -71,7 +71,7 @@ leakaudit . --fail-on never              # report only, never fail
 
 | ID | Severity | What it catches |
 |---|---|---|
-| `LK001` | high | A scaler, imputer or decomposition fitted before the train/test split |
+| `LK001` | medium | A scaler, imputer or decomposition fitted before the train/test split |
 | `LK002` | high | Feature selection run before the split |
 | `LK003` | high | SMOTE or another resampler applied outside the training fold |
 | `LK004` | high | A random split although patient / scaffold / batch columns are present |
@@ -88,6 +88,35 @@ leakaudit . --fail-on never              # report only, never fail
 environments, moving the CPython patch release alone shifted Matthews correlation by
 0.047, while perturbing the input features at the 1e-13 level changed nothing at all.
 If the interpreter is not recorded, the number in your table is not reproducible.
+
+## Where the severities come from
+
+Most leakage checklists grade every leak as equally fatal. These grades come from a
+measurement instead. In a companion study — four validation protocols, three prediction
+tasks, three public lung-cancer expression cohorts, the same classifier throughout, so
+every difference comes from the protocol alone — the three classic leaks did not behave
+alike:
+
+| Leak | Rule | Median AUC inflation | Paired test |
+|---|---|---|---|
+| Features selected on all data | `LK002` | **+0.093** | p < 1e-6 |
+| Split by sample, not by patient | `LK004` | +0.016 | p = 0.18 |
+| Scaled on all data | `LK001` | +0.004 | p = 0.35 |
+
+Only feature selection outside the fold inflated the estimate detectably, which is why
+`LK002` is high and `LK001` is medium. `LK004` stays high because the same study showed
+*when* it bites: the group leak needs the label to be a property of the group. Where each
+patient contributes one sample of each class, recognising the patient is actively
+anti-predictive — on synthetic data with that structure the leaky protocol scored 0.03,
+far below chance.
+
+The same study is worth reading for a result these rules cannot reach: the honest
+cross-validated AUC was 0.85 and the external-cohort AUC was 0.52, inside the
+label-permuted chance band, because a classifier told the two cohorts apart at AUC 1.00.
+Removing every leak would have moved the number by 0.09; validating externally moved it
+by 0.33. **No static analyser substitutes for an external test set.**
+
+Study, data and code: https://github.com/TilakSharma07/omics-ml-leakage-audit
 
 ## False positives
 
