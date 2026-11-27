@@ -1,5 +1,7 @@
 # leakaudit
 
+[![ci](https://github.com/TilakSharma07/leakaudit/actions/workflows/ci.yml/badge.svg)](https://github.com/TilakSharma07/leakaudit/actions/workflows/ci.yml)
+
 Find data leakage and reproducibility defects in machine-learning code, scripts and
 Jupyter notebooks — before a reviewer, a collaborator or a regulator finds them.
 
