@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use leakaudit, please cite it as below."
+title: "leakaudit: static detection of data leakage and reproducibility defects in machine-learning code"
+version: "0.1.0"
+date-released: "2026-11-27"
+license: MIT
+repository-code: "https://github.com/TilakSharma07/leakaudit"
+authors:
+  - family-names: Sharma
+    given-names: Tilak
+    orcid: "https://orcid.org/0009-0002-8764-904X"
